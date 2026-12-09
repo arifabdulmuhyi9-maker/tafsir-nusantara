@@ -20,6 +20,20 @@
     <input id="q" type="search" placeholder="Cari surah atau ayat, contoh 2:255" aria-label="Cari surah atau ayat">
     <button type="submit">Cari</button>
   </form>
+  <div class="tafsirmenu">
+    <button id="tfBtn" class="tfbtn" aria-expanded="false" aria-controls="tfPanel">Tafsir ▾</button>
+    <div id="tfPanel" class="tfpanel" hidden>
+      <div class="tfbook">
+        <button class="tfhead" data-b="mishbah" aria-expanded="false"><span>Tafsir Al-Mishbah<small>M. Quraish Shihab</small></span><i>▾</i></button>
+        <div class="tfjilid" id="tfj-mishbah" hidden></div>
+      </div>
+      <div class="tfbook">
+        <button class="tfhead" data-b="azhar" aria-expanded="false"><span>Tafsir Al-Azhar<small>Hamka</small></span><i>▾</i></button>
+        <div class="tfjilid" id="tfj-azhar" hidden></div>
+      </div>
+      <p class="tfnote">Tautan membuka Internet Archive di tab baru.</p>
+    </div>
+  </div>
   <div class="tools">
     <button id="fMinus" class="ic" aria-label="Perkecil huruf">A−</button>
     <button id="fPlus" class="ic" aria-label="Perbesar huruf">A+</button>
@@ -38,20 +52,11 @@
       <div id="arName" class="arname" lang="ar"></div>
     </section>
     <div class="bar">
-      <div class="tabs" role="tablist">
-        <button class="tab on" data-v="baca" role="tab">Baca</button>
-        <button class="tab" data-v="tafsir" role="tab">Kitab Tafsir</button>
-      </div>
+      <span class="barsp"></span>
       <label><input type="checkbox" id="oLatin" checked> Latin</label>
       <label><input type="checkbox" id="oTrans" checked> Terjemahan</label>
     </div>
     <div id="verses"></div>
-    <section id="tafsir" hidden>
-      <nav id="tfCrumb" class="crumbs" aria-label="Navigasi tafsir"></nav>
-      <h2 id="tfTitle"></h2>
-      <p id="tfAuthor" class="note"></p>
-      <div id="tfBody"></div>
-    </section>
     <nav class="pager">
       <button id="prev">← Sebelumnya</button>
       <button id="next">Berikutnya →</button>
