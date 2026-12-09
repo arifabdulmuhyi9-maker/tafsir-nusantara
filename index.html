@@ -40,20 +40,17 @@
     <div class="bar">
       <div class="tabs" role="tablist">
         <button class="tab on" data-v="baca" role="tab">Baca</button>
-        <button class="tab" data-v="tafsir" role="tab">Tafsir</button>
+        <button class="tab" data-v="tafsir" role="tab">Kitab Tafsir</button>
       </div>
       <label><input type="checkbox" id="oLatin" checked> Latin</label>
       <label><input type="checkbox" id="oTrans" checked> Terjemahan</label>
     </div>
     <div id="verses"></div>
     <section id="tafsir" hidden>
-      <h2>Rujukan Tafsir</h2>
-      <p class="note">Teks tafsir per ayat belum dimasukkan karena edisi, jilid, dan halamannya perlu diverifikasi lebih dulu. Berikut sumber digital rujukan:</p>
-      <ul>
-        <li><a href="https://archive.org/details/tafsir-al-azhar-10" target="_blank" rel="noopener">Tafsir Al-Azhar (Hamka)</a></li>
-        <li><a href="https://archive.org/details/tafsir-al-mishbah-prof-dr.-m.-quraish-shihab-" target="_blank" rel="noopener">Tafsir Al-Mishbah (M. Quraish Shihab)</a></li>
-        <li><a href="https://archive.org/details/kemenag-al-quran-dan-tafsirnya" target="_blank" rel="noopener">Al-Qur'an dan Tafsirnya (Kemenag RI)</a></li>
-      </ul>
+      <nav id="tfCrumb" class="crumbs" aria-label="Navigasi tafsir"></nav>
+      <h2 id="tfTitle"></h2>
+      <p id="tfAuthor" class="note"></p>
+      <div id="tfBody"></div>
     </section>
     <nav class="pager">
       <button id="prev">← Sebelumnya</button>
