@@ -1,5 +1,10 @@
 const $ = (s) => document.querySelector(s);
-const S = { data: [], cur: 1, view: "baca", focus: null };
+const S = { data: [], cur: 1, view: "baca", focus: null, tafsir: null, book: null, juz: null, tsurah: null };
+const JUZ = { 30: { from: 78, to: 114 } };
+const TF = {
+  mishbah: { title: "Tafsir Al-Mishbah", author: "M. Quraish Shihab", url: "https://archive.org/details/tafsir-al-mishbah-prof-dr.-m.-quraish-shihab-" },
+  azhar: { title: "Tafsir Al-Azhar", author: "Haji Abdul Malik Karim Amrullah (Hamka)", url: "https://archive.org/details/tafsir-al-azhar-10" }
+};
 const store = {
   get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} }
@@ -44,6 +49,74 @@ function render() {
   document.querySelectorAll("#list a").forEach((a) => a.classList.toggle("on", +a.dataset.n === S.cur));
   const on = $("#list a.on"); if (on) on.scrollIntoView({ block: "nearest" });
 }
+
+function srcLink(v, label) {
+  const a = el("a", "srclink", label);
+  a.href = v.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
+}
+
+function tfItems(book, n) {
+  return ((S.tafsir && S.tafsir[book] && S.tafsir[book][n]) || []).filter((x) => x.teks && x.teks.trim());
+}
+
+function renderTafsir() {
+  const bc = $("#tfCrumb"), body = $("#tfBody");
+  bc.replaceChildren(); body.replaceChildren();
+  const path = [["Kitab Tafsir", () => go(null, null, null)]];
+  if (S.book) path.push([TF[S.book].title, () => go(S.book, null, null)]);
+  if (S.juz) path.push(["Juz " + S.juz, () => go(S.book, S.juz, null)]);
+  if (S.tsurah) path.push([S.data[S.tsurah - 1].name, null]);
+  path.forEach(([label, fn], i) => {
+    if (i) bc.append(el("span", "sep"));
+    if (fn && i < path.length - 1) { const b = el("button", "crumb", label); b.onclick = fn; bc.append(b); }
+    else bc.append(el("span", "", label));
+  });
+  const card = (title, sub, fn, off) => { const b = el("button", "card"); b.append(el("b", "", title), el("small", "", sub)); b.disabled = !!off; if (fn) b.onclick = fn; return b; };
+  const t = S.book && TF[S.book];
+  $("#tfTitle").textContent = !S.book ? "Kitab Tafsir" : !S.juz ? t.title : !S.tsurah ? `${t.title} · Juz ${S.juz}` : `${t.title} · Surah ${S.data[S.tsurah - 1].name}`;
+  $("#tfAuthor").textContent = !S.book ? "Pilih kitab tafsir yang ingin dibaca." : "Karya " + t.author;
+
+  if (!S.book) {
+    const g = el("div", "cards");
+    Object.entries(TF).forEach(([k, v]) => {
+      const w = el("div", "bookwrap");
+      w.append(card(v.title, v.author + " · Juz 30", () => go(k, null, null)), srcLink(v, "Buka sumber buku ↗"));
+      g.append(w);
+    });
+    body.append(g);
+  } else if (!S.juz) {
+    const g = el("div", "cards");
+    g.append(card("Juz 30", "Surah 78-114 (An-Naba' sampai An-Nas)", () => go(S.book, 30, null)));
+    g.append(card("Juz lainnya", "Segera hadir", null, true));
+    body.append(g);
+    const p = el("p", "note"); p.append("Sumber buku: ", srcLink(t, t.title + " ↗")); body.append(p);
+  } else if (!S.tsurah) {
+    const g = el("div", "sgrid"), r = JUZ[S.juz];
+    for (let n = r.from; n <= r.to; n++) {
+      const c = card(`${n}. ${S.data[n - 1].name}`, S.data[n - 1].ayahCount + " ayat", () => go(S.book, S.juz, n));
+      if (tfItems(S.book, n).length) c.querySelector("b").append(el("span", "tick", "✓"));
+      g.append(c);
+    }
+    body.append(g);
+  } else {
+    const list = tfItems(S.book, S.tsurah);
+    if (!list.length) body.append(el("p", "note", "Isi penafsiran surah ini belum dimasukkan di website ini. Silakan baca langsung di sumber buku melalui tautan di bawah."));
+    list.forEach((x) => {
+      const c = el("article", "tf");
+      c.append(el("h3", "", "Ayat " + x.ayat));
+      x.teks.split("\n").forEach((p) => p.trim() && c.append(el("p", "", p)));
+      c.append(el("p", "ref", "Rujukan: " + (x.rujukan || "-")));
+      body.append(c);
+    });
+    const a = el("a", "crumb", "Baca teks surah ini →"); a.href = "#" + S.tsurah;
+    const l = el("p", "note"); l.append("Sumber digital: ");
+    const src = el("a", "", "Internet Archive"); src.href = t.url; src.target = "_blank"; src.rel = "noopener";
+    l.append(src, " · ", a); body.append(l);
+  }
+}
+
+function go(book, juz, surah) { S.book = book; S.juz = juz; S.tsurah = surah; renderTafsir(); window.scrollTo(0, 0); }
 
 function route() {
   const m = location.hash.match(/^#(\d{1,3})(?::(\d{1,3}))?$/);
@@ -113,7 +186,8 @@ async function init() {
     const d = await res.json();
     S.data = d.surahs;
     if (S.data.length !== 114) throw new Error("Data surah tidak lengkap.");
-    setup(); buildList(); route();
+    try { const t = await fetch("tafsir-juz30.json"); if (t.ok) S.tafsir = await t.json(); } catch {}
+    setup(); buildList(); renderTafsir(); route();
     status(`Data dimuat: ${nf.format(d.surahCount)} surah, ${nf.format(d.ayahCount)} ayat.`);
   } catch (err) {
     console.error(err);
