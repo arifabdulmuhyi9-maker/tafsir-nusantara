@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushaf Nusantara | Al-Qur'an Digital, Terjemahan dan Tafsir</title>
+<meta name="description" content="Baca Al-Qur'an 114 surah dengan teks Arab, transliterasi, terjemahan bahasa Indonesia, dan rujukan tafsir Nusantara.">
+<meta name="theme-color" content="#0f4c3a">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="ic" aria-label="Buka daftar surah">☰</button>
+  <a class="brand" href="#1">۞ Mushaf Nusantara</a>
+  <form id="searchForm" role="search">
+    <input id="q" type="search" placeholder="Cari surah atau ayat, contoh 2:255" aria-label="Cari surah atau ayat">
+    <button type="submit">Cari</button>
+  </form>
+  <div class="tools">
+    <button id="fMinus" class="ic" aria-label="Perkecil huruf">A−</button>
+    <button id="fPlus" class="ic" aria-label="Perbesar huruf">A+</button>
+    <button id="theme" class="ic" aria-label="Ganti tema">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside id="side" aria-label="Daftar surah">
+    <input id="filter" type="search" placeholder="Filter surah..." aria-label="Filter surah">
+    <ol id="list"></ol>
+  </aside>
+  <main>
+    <p id="status" role="status">Memuat data Al-Qur'an...</p>
+    <section class="head">
+      <div><h1 id="title">Al-Fatihah</h1><p id="meta"></p></div>
+      <div id="arName" class="arname" lang="ar"></div>
+    </section>
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-v="baca" role="tab">Baca</button>
+        <button class="tab" data-v="tafsir" role="tab">Tafsir</button>
+      </div>
+      <label><input type="checkbox" id="oLatin" checked> Latin</label>
+      <label><input type="checkbox" id="oTrans" checked> Terjemahan</label>
+    </div>
+    <div id="verses"></div>
+    <section id="tafsir" hidden>
+      <h2>Rujukan Tafsir</h2>
+      <p class="note">Teks tafsir per ayat belum dimasukkan karena edisi, jilid, dan halamannya perlu diverifikasi lebih dulu. Berikut sumber digital rujukan:</p>
+      <ul>
+        <li><a href="https://archive.org/details/tafsir-al-azhar-10" target="_blank" rel="noopener">Tafsir Al-Azhar (Hamka)</a></li>
+        <li><a href="https://archive.org/details/tafsir-al-mishbah-prof-dr.-m.-quraish-shihab-" target="_blank" rel="noopener">Tafsir Al-Mishbah (M. Quraish Shihab)</a></li>
+        <li><a href="https://archive.org/details/kemenag-al-quran-dan-tafsirnya" target="_blank" rel="noopener">Al-Qur'an dan Tafsirnya (Kemenag RI)</a></li>
+      </ul>
+    </section>
+    <nav class="pager">
+      <button id="prev">← Sebelumnya</button>
+      <button id="next">Berikutnya →</button>
+    </nav>
+    <footer>Proyek UAS Digitalisasi Al-Qur'an. Identitas edisi dan izin penggunaan data perlu dicocokkan dengan sumber asal sebelum publikasi final.</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
